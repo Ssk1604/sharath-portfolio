@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#0B1220"/>
+  <defs>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#152238" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="glow" cx="75%" cy="30%" r="55%">
+      <stop offset="0%" stop-color="#8AB4F8" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#0B1220" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+  <rect x="64" y="64" width="1072" height="502" rx="8" stroke="#293B53" stroke-width="1.5" fill="#101A2A" fill-opacity="0.65"/>
+  <text x="112" y="160" fill="#8AB4F8" font-family="monospace" font-size="22" letter-spacing="4">SHARATH KUMAR SAMALA</text>
+  <text x="112" y="255" fill="#E8EEF7" font-family="sans-serif" font-size="56" font-weight="700">Building Intelligent Solutions</text>
+  <text x="112" y="325" fill="#E8EEF7" font-family="sans-serif" font-size="56" font-weight="700">with Python &amp; AI.</text>
+  <text x="112" y="395" fill="#A7B4C8" font-family="sans-serif" font-size="28">Python Backend Developer  |  AI/ML Engineer</text>
+  <rect x="112" y="455" width="130" height="38" rx="4" fill="#17263B" stroke="#293B53"/>
+  <text x="177" y="480" text-anchor="middle" fill="#A7C7F7" font-family="monospace" font-size="16">FastAPI</text>
+  <rect x="258" y="455" width="145" height="38" rx="4" fill="#17263B" stroke="#293B53"/>
+  <text x="330" y="480" text-anchor="middle" fill="#A7C7F7" font-family="monospace" font-size="16">RAG / LLMs</text>
+  <rect x="419" y="455" width="175" height="38" rx="4" fill="#17263B" stroke="#293B53"/>
+  <text x="506" y="480" text-anchor="middle" fill="#A7C7F7" font-family="monospace" font-size="16">Machine Learning</text>
+</svg>

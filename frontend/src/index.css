@@ -1,0 +1,131 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-primary: #080E1C;
+    --bg-secondary: #101B35;
+    --royal-blue: #17366D;
+    --accent-blue: #4779C5;
+    --gold-primary: #D4AF62;
+    --gold-soft: #E8CD91;
+    --text-ivory: #F5F2EA;
+    --text-secondary: #AAB5C8;
+    --border-subtle: #273651;
+  }
+
+  html {
+    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: #080E1C;
+    color: #F5F2EA;
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, .font-display, .font-editorial {
+    font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  code, pre, .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  *:focus-visible {
+    outline: 2px solid #D4AF62;
+    outline-offset: 2px;
+  }
+}
+
+@keyframes scanline {
+  0% {
+    transform: translateY(0%);
+  }
+  50% {
+    transform: translateY(100%);
+  }
+  100% {
+    transform: translateY(0%);
+  }
+}
+
+.animate-scanline {
+  animation: scanline 3.8s ease-in-out infinite;
+}
+
+@keyframes blinkCaret {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+.animate-caret {
+  animation: blinkCaret 0.9s step-end infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-scanline,
+  .animate-caret {
+    animation: none;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Deep Navy & Gold theme bridge for existing Admin CMS manager surfaces */
+.admin-navy-shell .bg-white {
+  background-color: #0b1528 !important;
+}
+.admin-navy-shell .bg-slate-50,
+.admin-navy-shell .bg-slate-100 {
+  background-color: #080E1C !important;
+}
+.admin-navy-shell .border-slate-200,
+.admin-navy-shell .border-slate-300 {
+  border-color: #273651 !important;
+}
+.admin-navy-shell .text-slate-900,
+.admin-navy-shell .text-slate-800 {
+  color: #F5F2EA !important;
+}
+.admin-navy-shell .text-slate-700,
+.admin-navy-shell .text-slate-600,
+.admin-navy-shell .text-slate-500 {
+  color: #AAB5C8 !important;
+}
+.admin-navy-shell input,
+.admin-navy-shell textarea,
+.admin-navy-shell select {
+  background-color: #060d1a !important;
+  border-color: #273651 !important;
+  color: #F5F2EA !important;
+}
+.admin-navy-shell input:focus,
+.admin-navy-shell textarea:focus,
+.admin-navy-shell select:focus {
+  border-color: #D4AF62 !important;
+}
+.admin-navy-shell .bg-blue-600 {
+  background-color: #D4AF62 !important;
+  color: #060d1a !important;
+  font-weight: 600;
+}
+.admin-navy-shell .hover\:bg-blue-700:hover {
+  background-color: #E8CD91 !important;
+}
+.admin-navy-shell .text-blue-600,
+.admin-navy-shell .text-blue-700 {
+  color: #D4AF62 !important;
+}
+.admin-navy-shell .bg-blue-50 {
+  background-color: #101B35 !important;
+}
+.admin-navy-shell .border-blue-200 {
+  border-color: rgba(212, 175, 98, 0.4) !important;
+}
