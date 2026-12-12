@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
 import { resolveAssetUrl } from '../../services/api';
 import SectionBackdrop from './SectionBackdrop';
@@ -8,6 +9,11 @@ export default function About({ portfolio }) {
     .split('\n\n')
     .filter((p) => p.trim());
   const avatarUrl = resolveAssetUrl(profile?.profile_image_url);
+  const [imageError, setImageError] = useState(false);
+
+  useEffect(() => {
+    setImageError(false);
+  }, [avatarUrl]);
 
   return (
     <section id="about" className="relative overflow-hidden bg-[#080E1C]">
@@ -26,13 +32,14 @@ export default function About({ portfolio }) {
                 01 — About
               </p>
 
-              {avatarUrl && (
+              {avatarUrl && !imageError && (
                 <div className="w-24 h-24 overflow-hidden border border-[#273651] bg-[#101B35]">
                   <img
                     src={avatarUrl}
                     alt={profile?.full_name || 'Sharath Kumar Samala'}
                     className="w-full h-full object-cover"
                     loading="lazy"
+                    onError={() => setImageError(true)}
                   />
                 </div>
               )}

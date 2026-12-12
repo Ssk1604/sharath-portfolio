@@ -35,6 +35,15 @@ class Settings(BaseSettings):
     MAX_RESUME_SIZE_MB: int = 10
     PUBLIC_BASE_URL: str = "http://localhost:8000"
 
+    # Optional Supabase Storage (for permanent cloud file uploads)
+    SUPABASE_URL: str = ""
+    SUPABASE_SERVICE_ROLE_KEY: str = ""
+    SUPABASE_STORAGE_BUCKET: str = "portfolio-media"
+
+    @property
+    def use_supabase_storage(self) -> bool:
+        return bool(self.SUPABASE_URL.strip() and self.SUPABASE_SERVICE_ROLE_KEY.strip())
+
     @property
     def cors_origins_list(self) -> List[str]:
         return [origin.strip() for origin in self.CORS_ORIGINS.split(",") if origin.strip()]

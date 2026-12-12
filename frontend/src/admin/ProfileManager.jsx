@@ -100,6 +100,35 @@ export default function ProfileManager() {
     }
   };
 
+  const handleRemoveResume = async () => {
+    setNotice(null);
+    try {
+      const updated = await api.updateAdminProfile({
+        ...profile,
+        resume_url: null,
+        resume_filename: null,
+      });
+      setProfile(updated);
+      setNotice({ type: 'success', message: 'Active resume removed from portfolio.' });
+    } catch (err) {
+      setNotice({ type: 'error', message: err.message });
+    }
+  };
+
+  const handleRemoveProfileImage = async () => {
+    setNotice(null);
+    try {
+      const updated = await api.updateAdminProfile({
+        ...profile,
+        profile_image_url: null,
+      });
+      setProfile(updated);
+      setNotice({ type: 'success', message: 'Profile photo removed from portfolio.' });
+    } catch (err) {
+      setNotice({ type: 'error', message: err.message });
+    }
+  };
+
   const handleAddSocial = async (e) => {
     e.preventDefault();
     try {
@@ -171,15 +200,25 @@ export default function ProfileManager() {
               />
             </label>
             {profile.resume_url && (
-              <a
-                href={resolveAssetUrl(profile.resume_url)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-mono text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 rounded-md"
-              >
-                <Download className="w-3.5 h-3.5 text-blue-600" />
-                Preview PDF
-              </a>
+              <>
+                <a
+                  href={resolveAssetUrl(profile.resume_url)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-mono text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 rounded-md"
+                >
+                  <Download className="w-3.5 h-3.5 text-blue-600" />
+                  Preview PDF
+                </a>
+                <button
+                  type="button"
+                  onClick={handleRemoveResume}
+                  className="inline-flex items-center gap-1 px-3 py-2 text-xs font-mono text-red-400 hover:text-red-300 border border-red-900/50 rounded-md cursor-pointer"
+                >
+                  <Trash2 className="w-3.5 h-3.5" />
+                  Remove
+                </button>
+              </>
             )}
           </div>
         </div>
@@ -209,6 +248,16 @@ export default function ProfileManager() {
                 disabled={uploadingImage}
               />
             </label>
+            {profile.profile_image_url && (
+              <button
+                type="button"
+                onClick={handleRemoveProfileImage}
+                className="inline-flex items-center gap-1 px-3 py-2 text-xs font-mono text-red-400 hover:text-red-300 border border-red-900/50 rounded-md cursor-pointer"
+              >
+                <Trash2 className="w-3.5 h-3.5" />
+                Remove
+              </button>
+            )}
           </div>
         </div>
       </div>
